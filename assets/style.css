@@ -302,3 +302,7 @@ img { display: block; }
 .skymap.big .tname { fill: #fff; font: 600 15px var(--sans); paint-order: stroke; stroke: #0a0c12; stroke-width: 4px; }
 .skynote { margin: 4px 0 0; color: var(--faint); font-size: 12.5px; line-height: 1.5; }
 .maplegend .k.obj { width: 8px; height: 8px; border-radius: 50%; background: #7d8aa8; }
+/* extra figures under the main image (annotated version etc.) */
+.hero.extra { margin-top: 28px; }
+.hero .extrahead { font-size: 17px; font-weight: 600; margin: 0 16px 10px; letter-spacing: .01em; }
+.hero .extracap { text-align: left; font-size: 13.5px; line-height: 1.6; letter-spacing: 0; color: var(--muted, var(--faint)); }

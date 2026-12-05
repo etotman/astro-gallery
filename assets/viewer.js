@@ -1,11 +1,12 @@
 // Full-resolution viewer: wheel / pinch zoom around the pointer, drag to pan, double-click toggles fit / 1:1.
 (function () {
-  const btn = document.querySelector('.zoom');
+  const btns = [...document.querySelectorAll('.zoom')];   // the main image + any extra figures (annotated version)
   const viewer = document.querySelector('.viewer');
-  if (!btn || !viewer) return;
+  if (!btns.length || !viewer) return;
+  let btn = btns[0];
   const stage = viewer.querySelector('.stage');
   const img = stage.querySelector('img');
-  const W = +btn.dataset.w, H = +btn.dataset.h;
+  let W = +btn.dataset.w, H = +btn.dataset.h;
   let s = 1, x = 0, y = 0, fit = 1, lastFocus = null;
   const ptrs = new Map();
   let pinch = null, drag = null;
@@ -25,7 +26,8 @@
     x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns; clamp(); apply();
   }
 
-  function open() {
+  function open(b) {
+    if (b && b !== btn) { btn = b; W = +b.dataset.w; H = +b.dataset.h; img.removeAttribute('src'); }
     lastFocus = document.activeElement;
     viewer.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -46,7 +48,7 @@
     if (lastFocus) lastFocus.focus();
   }
 
-  btn.addEventListener('click', open);
+  btns.forEach(b => b.addEventListener('click', () => open(b)));
   viewer.querySelector('.vclose').addEventListener('click', close);
   window.addEventListener('resize', () => { if (!viewer.hidden) { const was = s <= fit + 1e-6; fit = Math.min(stage.clientWidth / W, stage.clientHeight / H); if (was) s = fit; clamp(); apply(); } });
 
