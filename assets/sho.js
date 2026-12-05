@@ -15,11 +15,11 @@
   };
   const PAN = [
     { key: 'ha', title: 'Hα · 656 nm', what: 'Hydrogen',
-      cap: 'Ultraviolet light from the hot stars knocks hydrogen’s only electron away. When a free electron is caught again, it drops down the atom’s energy levels one step at a time. The step from level 3 to level 2 gives off red light at 656 nm, in a hundred-millionth of a second. Hydrogen is most of the gas, so this glow traces the whole nebula.' },
+      cap: 'Ultraviolet light from the hot stars knocks hydrogen’s only electron away. When a free electron is caught again, it drops down the atom’s energy levels one step at a time. The step from level 3 to level 2 gives off red light at 656 nm, in about a hundred-millionth of a second on average. Hydrogen is most of the gas, so this glow traces the whole nebula.' },
     { key: 'o3', title: 'OIII · 501 nm', what: 'Oxygen missing two electrons',
-      cap: 'Only the hottest stars give light strong enough to strip oxygen twice, so this ion lives close to them. A passing electron knocks it into an excited state: its outer electrons rearrange without leaving their shell. The way back breaks the usual rules for how atoms give off light, so it is called “forbidden” and takes about 40 seconds. In any denser gas another collision would take the energy first; in the near-vacuum of a nebula the ion waits, then gives off blue-green light at 501 nm.' },
+      cap: 'Only the hottest stars give light strong enough to strip oxygen twice, so this ion lives close to them. A passing electron knocks it into an excited state: its outer electrons rearrange without leaving their shell. The way back breaks the usual rules for how atoms give off light, so it is called “forbidden” and takes about 40 seconds on average. In any denser gas another collision would take the energy first; in the near-vacuum of a nebula the ion waits, then gives off blue-green light at 501 nm.' },
     { key: 's2', title: 'SII · 672 nm', what: 'Sulfur missing one electron',
-      cap: 'Near the stars sulfur would lose more electrons, so this ion survives only where the light is weakest: the outer rims and the edges of dense clouds. It glows the same way, excited by a passing electron and then a forbidden step back, but the wait can be up to an hour before it gives off deep red light at 672 nm.' }
+      cap: 'Near the stars sulfur would lose more electrons, so this ion survives only where the light is weakest: the outer rims and the edges of dense clouds. It glows the same way, excited by a passing electron and then a forbidden step back, but the wait averages up to an hour before it gives off deep red light at 672 nm.' }
   ];
 
   root.innerHTML = `
@@ -173,7 +173,7 @@
 
   // ------------------------------------------------------------------ run
   const cards = [...root.querySelectorAll('.shox-card svg')];
-  const draws = [drawH, forbidden('o3', 'O²⁺', 10, '~40 seconds', 1.7, 2), forbidden('s2', 'S⁺', 13.5, 'up to an hour', 1.25, 3)];
+  const draws = [drawH, forbidden('o3', 'O²⁺', 10, '~40 s on average', 1.7, 2), forbidden('s2', 'S⁺', 13.5, 'up to an hour on average', 1.25, 3)];
   const LOOP = 8, STILL = [3.9, 3.0, 3.0];                    // representative frames when not animating
   let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, visible = false, t0 = performance.now(), held = 0, last = 0;
   const btn = root.querySelector('.shox-play');
