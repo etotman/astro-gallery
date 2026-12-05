@@ -17,9 +17,9 @@
     { key: 'ha', title: 'Hα · 656 nm', what: 'Hydrogen',
       cap: 'Ultraviolet light from the hot stars knocks hydrogen’s only electron away. When a free electron is caught again, it drops down the atom’s energy levels one step at a time. The step from level 3 to level 2 gives off red light at 656 nm, in a hundred-millionth of a second. Hydrogen is most of the gas, so this glow traces the whole nebula.' },
     { key: 'o3', title: 'OIII · 501 nm', what: 'Oxygen missing two electrons',
-      cap: 'Only the hottest stars give light strong enough to strip oxygen twice, so this ion lives close to them. A passing electron bumps it up to a higher energy level. Coming back down is so slow, about 40 seconds, that the step is called “forbidden”: in any denser gas another collision would take the energy first. In the near-vacuum of a nebula the ion waits, then gives off blue-green light at 501 nm.' },
+      cap: 'Only the hottest stars give light strong enough to strip oxygen twice, so this ion lives close to them. A passing electron knocks it into an excited state: its outer electrons rearrange without leaving their shell. The way back breaks the usual rules for how atoms give off light, so it is called “forbidden” and takes about 40 seconds. In any denser gas another collision would take the energy first; in the near-vacuum of a nebula the ion waits, then gives off blue-green light at 501 nm.' },
     { key: 's2', title: 'SII · 672 nm', what: 'Sulfur missing one electron',
-      cap: 'Near the stars sulfur would lose more electrons, so this ion survives only where the light is weakest: the outer rims and the edges of dense clouds. It glows by the same bump-and-wait, but the wait can be up to an hour before it gives off deep red light at 672 nm.' }
+      cap: 'Near the stars sulfur would lose more electrons, so this ion survives only where the light is weakest: the outer rims and the edges of dense clouds. It glows the same way, excited by a passing electron and then a forbidden step back, but the wait can be up to an hour before it gives off deep red light at 672 nm.' }
   ];
 
   root.innerHTML = `
@@ -92,26 +92,34 @@
   }
 
   // ------------------------------------------------------------------ OIII / SII: collision, wait, forbidden decay
-  function forbidden(key, ion, lam, waitTxt, speed) {
-    const IC = [100, 112], G = 30, U = 50;
+  function forbidden(key, ion, lam, waitTxt, speed, nOut) {
+    // the excited state is a rearrangement of the outer electrons WITHIN their shell (different spin/orbit
+    // alignment), not a jump to a bigger orbit: the electrons stay on their ring and the shell lights up instead
+    const IC = [100, 112], G = 32;
     return function (t) {                                     // loop 8 s
       const [cx, cy] = IC; let s = '';
-      s += `<circle cx="${cx}" cy="${cy}" r="${U}" fill="none" stroke="${C.ring}" stroke-dasharray="2 4"/>
-            <circle cx="${cx}" cy="${cy}" r="${G}" fill="none" stroke="${C.ring}"/>
+      const hit = 1.2, on = seg(t, hit, hit + .35) * (1 - seg(t, 5.0, 5.3));   // how excited the shell is (0..1)
+      if (on > 0) {
+        const pulse = .75 + .25 * Math.sin(t * 5);
+        s += `<circle cx="${cx}" cy="${cy}" r="${G}" fill="none" stroke="${C[key].light}" stroke-width="9" opacity="${f(.28 * on * pulse)}"/>`;
+      }
+      s += `<circle cx="${cx}" cy="${cy}" r="${G}" fill="none" stroke="${on > 0 ? C[key].light : C.ring}" stroke-opacity="${f(on > 0 ? .35 + .4 * on : 1)}"/>
             <circle cx="${cx}" cy="${cy}" r="15" fill="none" stroke="${C.ring}"/>`;
       for (let i = 0; i < 3; i++) { const [x, y] = polar(cx, cy, 15, t * 4 + i * 2.09); s += `<circle cx="${f(x)}" cy="${f(y)}" r="2.6" fill="${C.e}" opacity=".55"/>`; }
       s += `<circle cx="${cx}" cy="${cy}" r="8.5" fill="${C.nuc}"/><text x="${cx}" y="${cy + 3.5}" class="nuc">${ion}</text>`;
       // the visitor: a fast free electron passing close by
-      const hit = 1.2, k0 = (t - hit) * speed;
-      if (t < 2.1) {                                          // comes in from the left, curves away up and out
+      const k0 = (t - hit) * speed;
+      if (t < 1.7) {                                          // comes in from the left, curves away up and out
         const x = cx + k0 * 80, y = cy - 66 - Math.max(0, t - hit) * 30;
         s += `<path d="M${f(x - 40)},${f(y - 2)} L${f(x)},${f(y)}" stroke="${C.e}" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>` + dot(x, y, 3.4);
       }
-      // the outer electron: up at the bump, waits, drops at 5.0
-      const up = ease(seg(t, hit, hit + .35)), down = ease(seg(t, 5.0, 5.3));
-      const r = G + (U - G) * up - (U - G) * down, [x, y] = polar(cx, cy, r, -(t - 5.15) * 1.6);
-      s += dot(x, y);
-      if (t >= hit && t < hit + .6) s += `<circle cx="${cx}" cy="${cy}" r="${f(G + 20 * seg(t, hit, hit + .6))}" fill="none" stroke="${C.e}" opacity="${f(.5 * (1 - seg(t, hit, hit + .6)))}"/>`;
+      // the outer electrons stay on their shell; when excited they turn the line's colour
+      for (let i = 0; i < nOut; i++) {
+        const [x, y] = polar(cx, cy, G, -(t - 5.15) * 1.6 + i * 2 * Math.PI / nOut);
+        s += dot(x, y);
+        if (on > 0) s += `<circle cx="${f(x)}" cy="${f(y)}" r="7" fill="${C[key].light}" opacity="${f(.45 * on)}"/>`;
+      }
+      if (t >= hit && t < hit + .6) s += `<circle cx="${cx}" cy="${cy}" r="${f(G + 16 * seg(t, hit, hit + .6))}" fill="none" stroke="${C.e}" opacity="${f(.5 * (1 - seg(t, hit, hit + .6)))}"/>`;
       // the wait: a clock filling up
       if (t >= 1.9 && t < 5.4) {
         const k = seg(t, 1.9, 5.0), a = -Math.PI / 2 + k * 2 * Math.PI, [px, py] = polar(230, 66, 15, a);
@@ -120,7 +128,7 @@
               <text x="230" y="98" text-anchor="middle" class="lab" fill="${C.text}">${waitTxt}</text>`;
       }
       if (t >= 5.15) { const k = seg(t, 5.15, 7.6); s += photon(cx + G + 10 + k * 190, cy + k * 8, C[key].light, lam, key === 'o3' ? '501 nm' : '672 nm', 1 - seg(t, 7.3, 7.8)); }
-      s += t < hit + .4 ? step(1, 'A passing electron bumps it up')
+      s += t < hit + .4 ? step(1, 'A passing electron excites it')
          : t < 5.0 ? step(2, 'It waits: a “forbidden” step')
          : step(3, 'Then it gives off its light');
       return s;
@@ -162,7 +170,7 @@
 
   // ------------------------------------------------------------------ run
   const cards = [...root.querySelectorAll('.shox-card svg')];
-  const draws = [drawH, forbidden('o3', 'O²⁺', 10, '~40 seconds', 1.7), forbidden('s2', 'S⁺', 13.5, 'up to an hour', 1.25)];
+  const draws = [drawH, forbidden('o3', 'O²⁺', 10, '~40 seconds', 1.7, 2), forbidden('s2', 'S⁺', 13.5, 'up to an hour', 1.25, 3)];
   const LOOP = 8, STILL = [3.9, 3.0, 3.0];                    // representative frames when not animating
   let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, visible = false, t0 = performance.now(), held = 0, last = 0;
   const btn = root.querySelector('.shox-play');
