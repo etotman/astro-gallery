@@ -306,3 +306,34 @@ img { display: block; }
 .hero.extra { margin-top: 28px; }
 .hero .extrahead { font-size: 17px; font-weight: 600; margin: 0 16px 10px; letter-spacing: .01em; }
 .hero .extracap { text-align: left; font-size: 13.5px; line-height: 1.6; letter-spacing: 0; color: var(--muted, var(--faint)); }
+
+/* SHO explainer (assets/sho.js, gallery.json "explainer": "sho") */
+.shox { margin: 30px 16px 8px; padding: 18px 18px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.shox-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.shox h2 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: .01em; }
+.shox-play { font: 12px var(--sans); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 12px; padding: 3px 11px; cursor: pointer; }
+.shox-play:hover { color: var(--text); }
+.shox-intro, .shox-card p, .shox-legend, .shox-foot { font: 13.5px/1.6 var(--sans); color: var(--muted); }
+.shox-intro { margin: 8px 0 14px; }
+.shox-map { display: flex; gap: 18px; align-items: center; }
+.shox-map svg { width: 210px; flex: none; }
+.shox-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.shox-legend b, .shox-h b { color: var(--text); font-weight: 600; }
+.shox i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.shox-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.shox-card { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: rgba(0,0,0,.25); }
+.shox-h { display: flex; flex-direction: column; gap: 4px; font: 13px/1.4 var(--sans); color: var(--muted); }
+.shox-chip { font-size: 11.5px; color: var(--faint); }
+.shox-chip i { width: 8px; height: 8px; margin: 0 4px 0 8px; }
+.shox-chip i:first-child { margin-left: 0; }
+.shox-card svg { display: block; width: 100%; height: auto; margin: 8px 0 4px; }
+.shox-card p { margin: 0; font-size: 13px; }
+.shox-foot { margin: 14px 0 0; font-size: 12.5px; color: var(--faint); }
+.shox svg text { font-family: var(--sans); }
+.shox .step { font-size: 12.5px; fill: var(--text); }
+.shox .step .num { fill: var(--accent); font-weight: 700; }
+.shox .lab { font-size: 11px; }
+.shox .tiny { font-size: 8.5px; fill: var(--faint); }
+.shox .nuc { font-size: 8px; font-weight: 700; fill: #2a2112; text-anchor: middle; }
+@media (max-width: 1100px) { .shox-cards { grid-template-columns: 1fr; } .shox-card svg { max-width: 420px; } }
+@media (max-width: 560px) { .shox { margin: 24px 8px 8px; padding: 14px; } .shox-map { flex-direction: column; } .shox-map svg { width: 200px; } }
