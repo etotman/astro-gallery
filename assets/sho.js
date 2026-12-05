@@ -38,6 +38,9 @@
       <span class="shox-chip"><i style="background:${C[p.key].light}"></i>real colour <i style="background:${C[p.key].shown}"></i>shown ${C[p.key].name}</span></figcaption>
       <svg viewBox="0 0 320 190" role="img" aria-label="Animation: how ${p.what.toLowerCase()} gives off light at ${p.title.split('· ')[1]}"></svg>
       <p>${p.cap}</p></figure>`).join('')}</div>
+  <p class="shox-aside"><b>The same trick, closer to home.</b> The green and red of an aurora are forbidden lines of oxygen too.
+  The red one (630 nm) waits about 110 seconds, so it glows mostly above about 200 km, where the air is thin enough for the atom
+  to finish waiting. That is why red auroras sit on top of the green.</p>
   <p class="shox-foot">Colours in the SHO image: SII as red, Hα as green, OIII as blue. The finished picture blends them, with the green pulled towards gold.</p>`;
 
   // ------------------------------------------------------------------ helpers
