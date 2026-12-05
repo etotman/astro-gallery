@@ -40,6 +40,10 @@
       <p>${p.cap}</p></figure>`).join('')}</div>
   <p class="shox-foot">The atoms are drawn the classic way, with electrons as dots on rings. Really each electron is a spread-out
   wave of probability around the nucleus, not a dot going round; the light comes out when that cloud briefly sloshes between two states.</p>
+  <p class="shox-aside"><b>Lucky photons.</b> Each photon leaves its atom in a random direction, so the glow spreads out over a sphere
+  thousands of light years across. The telescope's 36 cm mirror catches roughly 1 photon in 10<sup>42</sup>, about the odds of winning
+  the Powerball jackpot five times in a row. The picture still fills in because the nebula sends out so many photons that even
+  that tiny share adds up.</p>
   <p class="shox-aside"><b>The same trick, closer to home.</b> The green and red of an aurora are forbidden lines of oxygen too.
   The red one (630 nm) waits about 110 seconds, so it glows mostly above about 200 km, where the air is thin enough for the atom
   to finish waiting. That is why red auroras sit on top of the green.</p>
