@@ -171,6 +171,16 @@ img { display: block; }
 .obs img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
 .obs figcaption { padding: 12px 2px 0; color: var(--muted); font-size: 14px; }
 .obs figcaption strong { display: block; color: var(--text); font: 400 19px/1.3 var(--serif); margin-bottom: 2px; }
+.obs-note { max-width: 68ch; margin: 48px auto 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.obs-note h3 { margin: 0 0 10px; color: var(--text); font: 400 24px/1.25 var(--serif); text-align: center; }
+.obs-note b { color: var(--text); font-weight: 600; }
+.obs-note table { width: 100%; margin: 18px 0; border-collapse: collapse; font-size: 14px; }
+.obs-note th, .obs-note td { padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, .12); text-align: left; }
+.obs-note th { color: var(--text); font-weight: 500; }
+.obs-note td:not(:first-child), .obs-note th:not(:first-child) { text-align: right; }
+.obs-note td:not(:first-child) { white-space: nowrap; }
+@media (max-width: 520px) { .obs-note th, .obs-note td { padding: 7px 5px; font-size: 13px; } }
+.obs-note .obs-foot { font-style: italic; margin: 0; }
 
 /* ---------- at a glance sidebar: beside the image on wide screens ---------- */
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 0 36px; max-width: 2100px; margin: 0 auto; padding: 0 24px; align-items: start; }
