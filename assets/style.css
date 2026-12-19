@@ -333,6 +333,8 @@ img { display: block; }
 .shox-legend b, .shox-h b { color: var(--text); font-weight: 600; }
 .shox i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .shox-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.shox-card:only-child { grid-column: 1 / -1; }
+.shox-card:only-child svg { max-width: 440px; }
 .shox-card { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: rgba(0,0,0,.25); }
 .shox-h { display: flex; flex-direction: column; gap: 4px; font: 13px/1.4 var(--sans); color: var(--muted); }
 .shox-chip { font-size: 11.5px; color: var(--faint); }

@@ -1,10 +1,12 @@
 /* "How the three colours are made": animated explainer for SHO pages (gallery.json "explainer": "sho").
    build.py puts <section class="shox"></section> on the page; this file draws everything into it.
    One map (where each glow comes from) + three looping atom animations (how each glow is made).
-   Pauses off screen; starts paused, on a representative frame, with prefers-reduced-motion. */
+   "explainer": "ha-shock" (data-kind) = only the hydrogen part, for a supernova remnant: there the blast wave, not
+   starlight, strips the electrons. Pauses off screen; starts paused, on a representative frame, with prefers-reduced-motion. */
 (function () {
   const root = document.querySelector('.shox');
   if (!root) return;
+  const SHOCK = root.dataset.kind === 'ha-shock';
 
   // true colours of the light, and the colour each channel gets in the SHO palette
   const C = {
@@ -22,7 +24,28 @@
       cap: 'Near the stars sulfur would lose more electrons, so this ion survives only where the light is weakest: the outer rims and the edges of dense clouds. It glows the same way, excited by a passing electron and then a forbidden step back, but the wait averages up to an hour before it gives off deep red light at 672 nm.' }
   ];
 
-  root.innerHTML = `
+  if (SHOCK) root.innerHTML = `
+  <div class="shox-top"><h2>How hydrogen makes this light</h2>
+    <button type="button" class="shox-play" aria-pressed="false">Pause</button></div>
+  <p class="shox-intro">This picture shows one colour of light only: Hα, the deep red glow of hydrogen at 656 nm, drawn here in grey.
+  In most nebulae ultraviolet light from hot young stars makes hydrogen glow. In the Veil a blast wave does it.</p>
+  <div class="shox-cards">
+    <figure class="shox-card"><figcaption class="shox-h"><span><b>Hα · 656 nm</b> Hydrogen</span>
+      <span class="shox-chip"><i style="background:${C.ha.light}"></i>real colour <i style="background:#d8d8d8"></i>shown in grey</span></figcaption>
+      <svg viewBox="0 0 320 190" role="img" aria-label="Animation: how hydrogen gives off light at 656 nm"></svg>
+      <p>The blast wave slams into the thin gas between the stars and heats it so much that collisions knock hydrogen’s only electron
+      away. Behind the wave the gas cools, and free electrons are caught again. Each one drops down the atom’s energy levels one step
+      at a time. The step from level 3 to level 2 gives off red light at 656 nm, in about a hundred-millionth of a second on average.</p></figure></div>
+  <p class="shox-aside"><b>Why it looks like threads.</b> The glowing layer behind the blast wave is thin, like a crumpled sheet. Where we
+  look along a fold we see through a lot of glowing gas, and it shows as a bright thread. Where we look straight through the sheet
+  it is faint.</p>
+  <p class="shox-aside"><b>Lucky photons.</b> Each photon leaves its atom in a random direction, so the glow spreads out over a sphere
+  thousands of light years across. The telescope's 36 cm mirror catches roughly 1 photon in 10<sup>41</sup>, about the odds of winning
+  the Powerball jackpot almost five times in a row. The picture still fills in because the nebula sends out so many photons that even
+  that tiny share adds up.</p>
+  <p class="shox-foot">The atom is drawn the classic way, with the electron as a dot on rings. Really an electron is a spread-out
+  wave of probability around the nucleus, not a dot going round; the light comes out when that cloud briefly sloshes between two states.</p>`;
+  else root.innerHTML = `
   <div class="shox-top"><h2>How the three colours are made</h2>
     <button type="button" class="shox-play" aria-pressed="false">Pause</button></div>
   <p class="shox-intro">The young cluster’s hottest stars flood the gas with ultraviolet light, strong enough to strip electrons
@@ -92,10 +115,14 @@
     } else {                                                  // knocked away again
       const k = seg(t, 7.0, 8.0), [x0, y0] = polar(cx, cy, HR[1], -(7 - 3.55) * 2.2);
       s += dot(x0 + k * 120, y0 - k * 90, 4, 1 - k);
-      s += step(3, 'Ultraviolet strips it off again');
+      s += step(3, SHOCK ? 'A fast electron knocks it off again' : 'Ultraviolet strips it off again');
     }
     if (t >= 3.55) { const k = seg(t, 3.55, 6.2); s += photon(cx + HR[2] + 10 + k * 190, cy - k * 8, C.ha.light, 13, '656 nm', 1 - seg(t, 5.9, 6.4)); }
-    if (t >= 6.2 && t < 7.05) { const k = seg(t, 6.2, 7.0); s += photon(-20 + k * 125, 40 + k * 60, C.uv, 6, 'ultraviolet', 1); }
+    if (SHOCK) {                                              // shock-heated gas: a fast free electron hits the atom and flies on
+      const k = (t - 6.2) / .8;
+      if (k >= 0 && k < 2.6) { const x = -10 + k * 105, y = 44 + k * 54, a = 1 - seg(k, 1.7, 2.6);
+        s += `<path d="M${f(x - 34)},${f(y - 17.5)} L${f(x)},${f(y)}" stroke="${C.e}" stroke-opacity="${f(.3 * a)}" stroke-width="3" stroke-linecap="round"/>` + dot(x, y, 3.4, a); }
+    } else if (t >= 6.2 && t < 7.05) { const k = seg(t, 6.2, 7.0); s += photon(-20 + k * 125, 40 + k * 60, C.uv, 6, 'ultraviolet', 1); }
     if (t >= 3.45 && t < 3.75) s += `<circle cx="${cx}" cy="${cy}" r="${HR[2]}" fill="none" stroke="${C.ha.light}" stroke-width="2" opacity="${f(1 - seg(t, 3.45, 3.75))}"/>`;
     return s;
   }
@@ -145,7 +172,7 @@
   }
 
   // ------------------------------------------------------------------ the map: where each glow comes from
-  const mapSvg = root.querySelector('.shox-map svg');
+  const mapSvg = root.querySelector('.shox-map svg') || document.createElementNS('http://www.w3.org/2000/svg', 'svg');   // no map on "ha-shock"
   const R = 104, M = 120;
   const pillars = [[-0.5, 1], [2.2, .8], [3.6, 1.1]];          // dark clouds poking in from the rim (angle, size)
   const bumps = Array.from({ length: 48 }, (_, i) => 1 + .05 * Math.sin(i * 1.7) + .04 * Math.sin(i * 3.1));
